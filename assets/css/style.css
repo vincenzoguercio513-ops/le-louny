@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Le Louny — Brasserie · Bar — Moret-sur-Loing
+   Le Louny, brasserie et bar à Moret-sur-Loing
    Design system : bordeaux du store, brique, ardoise & craie, papier crème
-   Typo : Playfair Display SC (titres) · Karla (texte) · Caveat (craie)
+   Typo : Playfair Display SC (titres), Karla (texte), Caveat (craie), auto-hébergées
    ========================================================================== */
 
 :root {
@@ -197,7 +197,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; gap: .6rem;
   font-size: .8rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
 }
-.eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; opacity: .7; }
 .hero .eyebrow { color: var(--chalk-yellow); }
 .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 6.4vw, 5.2rem); margin-top: var(--s-4); letter-spacing: .005em; }
 .hero h1 em { font-family: var(--font-chalk); font-style: normal; color: var(--chalk-pink); font-size: 1.08em; letter-spacing: 0; }
@@ -359,7 +358,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hours th { font-weight: 700; width: 40%; }
 .hours td { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .hours tr.is-today th, .hours tr.is-today td { color: var(--bordeaux); font-weight: 700; }
-.hours tr.is-today th::after { content: " · aujourd’hui"; font-weight: 400; font-size: .85em; }
+.hours tr.is-today th::after { content: " (aujourd’hui)"; font-weight: 400; font-size: .85em; }
 .hours-note { margin-top: var(--s-4); font-size: .9rem; color: var(--ink-soft); }
 
 .contact-list { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
@@ -442,7 +441,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .carte-section + .carte-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .carte-section__head { display: flex; align-items: baseline; gap: var(--s-4); margin-bottom: var(--s-5); }
 .carte-section__head h2 { font: 700 clamp(2.4rem, 5vw, 3.4rem)/1 var(--font-chalk); color: var(--chalk-pink); }
-.carte-section__head::after { content: ""; flex: 1; height: 0; border-top: 2px dashed rgba(242,238,230,.25); transform: translateY(-6px); }
 
 .dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) clamp(1.5rem, 4vw, 3.5rem); }
 .dish { display: grid; grid-template-columns: 148px 1fr; gap: var(--s-4); align-items: center; padding: var(--s-3); border-radius: var(--radius); transition: background-color .2s; }
@@ -532,3 +530,15 @@ ul { margin: 0; padding: 0; list-style: none; }
   .dish__line { justify-content: space-between; align-items: flex-start; }
   .carte-section__head { margin-bottom: var(--s-3); }
 }
+
+/* --------------------------------------------------------------- Carte Google Maps soumise à consentement */
+.consent-map { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: var(--s-5); background: var(--paper-2); }
+.consent-map.is-loaded { display: block; padding: 0; }
+.consent-map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.consent-map__inner { display: grid; justify-items: center; gap: var(--s-3); max-width: 520px; }
+.consent-map__inner > svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--bordeaux-soft); color: var(--bordeaux); }
+.consent-map__title { margin: 0; font: 700 1.4rem/1.1 var(--font-display); color: var(--ink); }
+.consent-map__inner p { margin: 0; color: var(--ink-soft); }
+.consent-map__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-2); }
+@media (max-width: 900px) { .map:has(.consent-map:not(.is-loaded)) { aspect-ratio: auto; min-height: 320px; } }
+.link-btn { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

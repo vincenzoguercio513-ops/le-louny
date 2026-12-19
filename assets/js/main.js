@@ -1,4 +1,4 @@
-/* Le Louny — interactions légères, sans dépendance */
+/* Le Louny : interactions légères, sans dépendance */
 (function () {
   "use strict";
   document.documentElement.classList.remove("no-js");
@@ -88,10 +88,10 @@
       var label;
       if (open) {
         var cur = slots.filter(function (s) { return now.minutes >= toMin(s[0]) && now.minutes < toMin(s[1]); })[0];
-        label = "Ouvert · jusqu’à " + cur[1].replace(":", "h");
+        label = "Ouvert jusqu’à " + cur[1].replace(":", "h");
       } else {
         var next = slots.filter(function (s) { return now.minutes < toMin(s[0]); })[0];
-        label = next ? "Fermé · ouvre à " + next[0].replace(":", "h") : "Fermé pour le moment";
+        label = next ? "Fermé, ouvre à " + next[0].replace(":", "h") : "Fermé pour le moment";
       }
       statusEl.textContent = label;
       statusEl.classList.add(open ? "is-open" : "is-closed");

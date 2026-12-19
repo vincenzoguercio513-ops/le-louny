@@ -1,4 +1,4 @@
-# Le Louny — site vitrine
+# Le Louny, site vitrine
 
 Site statique de **Le Louny**, brasserie & bar place de l’Hôtel de Ville à Moret-Loing-et-Orvanne (77).
 
@@ -14,4 +14,5 @@ Les plats et les prix sont directement dans `carte.html` (et l’aperçu dans la
 ## Crédits
 - Photo de Moret-sur-Loing : David Mapletoft, CC BY 2.0 (Wikimedia Commons)
 - Photos des plats : Unsplash (licence Unsplash), à remplacer idéalement par les photos du restaurant
-- Polices : Playfair Display SC, Karla, Caveat (Google Fonts)
+- Polices : Playfair Display SC, Karla, Caveat (licence OFL), hébergées dans `assets/fonts` pour ne rien charger depuis Google
+- Plan d’accès Google Maps : chargé seulement après accord du visiteur (`assets/js/consent.js`)
