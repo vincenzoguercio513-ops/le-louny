@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte — Le Louny, brasserie à Moret-sur-Loing</title>
+  <meta name="description" content="La carte de la semaine du Louny : gratinée à l’oignon, foie gras maison, entrecôte, joue de bœuf, pavlova… Formules du midi 19,90 € et 24,90 €, menu enfant 10 €.">
+  <meta name="theme-color" content="#1c2220">
+  <meta property="og:title" content="La carte du Louny">
+  <meta property="og:description" content="Cuisine de brasserie faite maison, midi et soir, à Moret-sur-Loing.">
+  <meta property="og:image" content="assets/img/entrecote.webp">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Karla:wght@400;600;700&family=Playfair+Display+SC:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="slate">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Effet craie : contour légèrement irrégulier + grain -->
+      <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="mask"/>
+        <feComposite in="d" in2="mask" operator="in"/>
+      </filter>
+
+      <!-- Icônes interface -->
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-carte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+      <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+
+      <!-- ============ Illustrations à la craie (120×120) ============ -->
+      <!-- Gratinée à l'oignon -->
+      <symbol id="d-gratinee" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="c-p" d="M46 38c-5-6 0-11 0-16M60 36c-5-6 0-12 0-18M74 38c-5-6 0-11 0-16" stroke-width="2"/>
+        <path d="M20 56q2 36 40 38q38-2 40-38z" class="f-w"/>
+        <path d="M20 60q-11 0-11 8t11 6M100 60q11 0 11 8t-11 6"/>
+        <path class="c-y f-y" d="M17 56q5-11 14-5q6-9 15-2q8-8 16-1q8-7 15 0q8-6 15 2q7-2 9 6z"/>
+        <path class="c-y" d="M34 57v8M57 58v11M79 57v7" stroke-width="2.2"/>
+        <path d="M30 80q30 10 60 0" stroke-width="1.8" stroke-dasharray="2 6"/>
+        <ellipse cx="60" cy="101" rx="44" ry="6"/>
+      </symbol>
+
+      <!-- Foie gras mi-cuit -->
+      <symbol id="d-foiegras" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="78" rx="50" ry="20"/>
+        <path class="c-p f-p" d="M28 60l34-8 6 20-34 8z"/>
+        <path class="c-y" d="M28 60l34-8M30 64l33-8" stroke-width="2"/>
+        <path d="M70 62l26-7 4 11-26 7zM74 74l22-5 3 9-22 5z" class="f-w"/>
+        <path d="M80 64l1 1M88 62l1 1M84 76l1 1M91 74l1 1" stroke-width="2"/>
+        <circle cx="42" cy="88" r="4" class="c-p f-p"/>
+        <path d="M50 91l1 1M54 88l1 1M58 92l1 1" stroke-width="2"/>
+        <path class="c-g" d="M24 74q6-6 10 0q-6 4-10 0z"/>
+      </symbol>
+
+      <!-- Œuf meurette -->
+      <symbol id="d-oeuf" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="74" rx="50" ry="22"/>
+        <ellipse cx="60" cy="73" rx="36" ry="14" class="c-p f-p" stroke-width="2"/>
+        <path d="M42 70q2-18 20-17q18 2 16 16q-2 10-18 10q-18 0-18-9z" class="f-w"/>
+        <circle cx="61" cy="66" r="6.5" class="c-y f-y"/>
+        <path class="c-p" d="M28 78h7v4h-7zM86 66h7v4h-7zM84 82h6v4h-6z" stroke-width="2"/>
+        <path d="M32 66l6-3 2 5-6 2zM82 76l6-2 1 5-6 2z" stroke-width="2"/>
+        <path class="c-g" d="M48 84l3-3M70 84l2-4M54 58l2-2" stroke-width="2"/>
+      </symbol>
+
+      <!-- Fricassée de Saint-Jacques -->
+      <symbol id="d-stjacques" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M66 90L34 52q32-34 66 0z" class="f-w"/>
+        <path d="M66 90L42 44M66 90L55 37M66 90V34M66 90l12-55M66 90l24-45" stroke-width="2"/>
+        <path d="M58 90h16l-4 8h-8z"/>
+        <path class="c-p" d="M34 52q32-34 66 0" stroke-width="2"/>
+        <path class="c-y f-y" d="M12 92q10-18 24 0z"/>
+        <path class="c-y" d="M20 92v8h8v-8"/>
+        <path class="c-p f-p" d="M88 92l8-2 2 7-8 2z" stroke-width="2"/>
+        <path class="c-g" d="M40 100q4-4 8 0M100 76q4-4 8 0" stroke-width="2"/>
+      </symbol>
+
+      <!-- Entrecôte grillée, sauce verte -->
+      <symbol id="d-entrecote" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="74" rx="52" ry="24"/>
+        <path class="c-p f-p" d="M20 70q-2-17 20-21q22-4 36 4q12 8 3 21q-8 11-30 10q-26-2-29-14z"/>
+        <path class="c-y" d="M22 64q2-12 18-15" stroke-width="2"/>
+        <path d="M32 58l18 20M44 53l20 22M58 53l15 16" stroke-width="2.2"/>
+        <circle cx="96" cy="60" r="9" class="c-g f-g"/>
+        <path class="c-g" d="M92 59l3 2M98 57l2 3" stroke-width="1.8"/>
+        <path class="c-y" d="M82 90l11-15M89 92l9-17M96 90l6-13M78 86l10-10" stroke-width="3"/>
+      </symbol>
+
+      <!-- Cuisse de canard confite, gratin -->
+      <symbol id="d-canard" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="76" rx="52" ry="24"/>
+        <path class="c-y f-y" d="M44 80q-10-22 12-32q20-8 32 4q6 8-2 17q-10 14-28 14q-10 0-14-3z"/>
+        <path d="M84 52l12-14"/>
+        <circle cx="99" cy="33" r="4.5"/><circle cx="102" cy="40" r="4.5"/>
+        <path class="c-p" d="M56 60q8-4 16 0M52 70q10-3 20 2" stroke-width="2"/>
+        <path d="M14 70h26v16H14z" class="f-w"/>
+        <path class="c-y" d="M14 75q6-3 13 0t13 0M14 80q6-3 13 0t13 0" stroke-width="1.8"/>
+        <path d="M60 94l1 1M68 92l1 1M76 94l1 1" stroke-width="2.4"/>
+      </symbol>
+
+      <!-- Croque-monsieur, frites, salade -->
+      <symbol id="d-croque" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 50q0-14 14-14h40q14 0 14 14v6H18z" class="c-y f-y"/>
+        <path d="M30 44l6 6M42 42l8 8M56 42l8 8M68 44l6 6" class="c-y" stroke-width="1.8"/>
+        <path class="c-p" d="M16 60q9-5 18 0t18 0t18 0t18 0" stroke-width="2.6"/>
+        <path class="c-y" d="M18 64h68M30 64v6M62 64v8" stroke-width="2.2"/>
+        <path d="M18 68h68v12H18z" class="f-w"/>
+        <path class="c-y" d="M94 86l7-24M101 88l5-22M108 86l2-16" stroke-width="3"/>
+        <path class="c-g f-g" d="M20 96q10-12 22-2q-12 8-22 2zM40 98q10-10 20 0q-10 6-20 0z"/>
+      </symbol>
+
+      <!-- Joue de bœuf au vin rouge (cocotte) -->
+      <symbol id="d-joue" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="c-p" d="M48 36c-5-6 0-11 0-16M62 34c-5-6 0-12 0-18M76 36c-5-6 0-11 0-16" stroke-width="2"/>
+        <ellipse cx="62" cy="54" rx="40" ry="8"/>
+        <path d="M22 54v24q0 16 16 16h48q16 0 16-16V54" class="f-w"/>
+        <path d="M22 62h-10M102 62h10" stroke-width="3.4"/>
+        <path class="c-p f-p" d="M36 54q4-8 12-4q6-6 12 0q6-5 12 0q8-4 12 4" stroke-width="2.2"/>
+        <path class="c-y" d="M30 80q32 8 64 0" stroke-width="1.8" stroke-dasharray="3 6"/>
+        <ellipse cx="62" cy="102" rx="42" ry="5"/>
+      </symbol>
+
+      <!-- Requin, crème de sésame, riz noir -->
+      <symbol id="d-requin" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="76" rx="52" ry="24"/>
+        <path d="M22 62q30-24 62-6l14-10v26l-14-8q-32 18-62-2z" class="f-w"/>
+        <path d="M50 52l6-10 6 12" />
+        <circle cx="32" cy="61" r="1.8" fill="currentColor"/>
+        <path class="c-p" d="M44 64q10 4 20 0" stroke-width="1.8"/>
+        <path d="M34 88q24 10 52 0" stroke-width="3" stroke-dasharray="1 5"/>
+        <path d="M40 82q20 8 40 0" stroke-width="3" stroke-dasharray="1 5"/>
+        <path class="c-y" d="M24 76q14 10 30 4" stroke-width="3.4"/>
+        <path class="c-y" d="M90 82l2 1M96 80l2 1M93 86l2 1" stroke-width="2"/>
+      </symbol>
+
+      <!-- Risotto, citron, basilic, burrata -->
+      <symbol id="d-risotto" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="66" rx="50" ry="18"/>
+        <path d="M10 66q4 30 50 30t50-30"/>
+        <path class="c-y" d="M24 68q36 16 72 0M30 74q30 12 60 0" stroke-width="2.6" stroke-dasharray="2 5"/>
+        <circle cx="58" cy="60" r="13" class="f-w"/>
+        <path d="M54 48q4-5 8 0" stroke-width="2"/>
+        <path class="c-g f-g" d="M28 60q9-11 18 0q-9 8-18 0zM76 74q7-10 15-1q-8 7-15 1z"/>
+        <circle cx="90" cy="58" r="9" class="c-y f-y"/>
+        <path class="c-y" d="M90 50v16M82 58h16M85 53l10 10M95 53l-10 10" stroke-width="1.4"/>
+      </symbol>
+
+      <!-- Salade périgourdine -->
+      <symbol id="d-salade" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 60q4 34 46 34t46-34z" class="f-w"/>
+        <path class="c-g f-g" d="M18 60q4-16 14-8q4-12 14-4q6-12 16-2q8-10 16 0q10-8 14 4q10-4 10 10z"/>
+        <path class="c-g" d="M30 56l4-6M50 50l2-8M70 50l2-6M88 54l4-6" stroke-width="1.8"/>
+        <path class="c-p" d="M32 64q8-6 16 0M64 62q8-6 16 0M48 70q8-6 16 0" stroke-width="3"/>
+        <path class="c-p f-p" d="M78 66l9-3 3 7-9 3z" stroke-width="2"/>
+        <path class="c-y" d="M40 72l2 1M56 60l2 1M74 72l2 1M88 62l2 1M60 74l2 1" stroke-width="2.6"/>
+        <ellipse cx="60" cy="100" rx="30" ry="4"/>
+      </symbol>
+
+      <!-- Pavlova ananas, sorbet passion -->
+      <symbol id="d-pavlova" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="94" rx="46" ry="8"/>
+        <path d="M22 88q-6-14 8-18q0-12 14-10q8-10 18-4q12-6 20 4q14-2 14 12q10 4 4 16z" class="f-w"/>
+        <path d="M34 80q4-6 8 0M54 76q4-6 8 0M74 80q4-6 8 0" stroke-width="1.8"/>
+        <path class="c-y f-y" d="M40 58l10-10 6 12zM62 52l12-6 2 12z"/>
+        <circle cx="62" cy="42" r="10" class="c-y f-y"/>
+        <path d="M58 40l1 1M64 38l1 1M62 45l1 1" stroke-width="2.4"/>
+        <path class="c-g" d="M70 34q6-8 12-4q-6 6-12 4z"/>
+      </symbol>
+
+      <!-- Financier au citron -->
+      <symbol id="d-financier" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="c-y f-y" d="M22 58l52-10 16 9-52 10z"/>
+        <path d="M22 58v16l16 9V67zM38 67v16l52-10V57" class="f-w"/>
+        <path class="c-y" d="M30 60l40-7" stroke-width="1.6" stroke-dasharray="3 5"/>
+        <path class="c-y f-y" d="M82 88a14 14 0 0 1 24-10z"/>
+        <path class="c-y" d="M86 86l8-6M92 88l6-8" stroke-width="1.6"/>
+        <ellipse cx="58" cy="96" rx="44" ry="6"/>
+        <path class="c-g" d="M70 40q6-8 12-2q-6 6-12 2z"/>
+      </symbol>
+
+      <!-- Cappuccino (dessert) -->
+      <symbol id="d-cappuccino" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="c-p" d="M54 30c-4-5 0-9 0-14M66 30c-4-5 0-9 0-14" stroke-width="2"/>
+        <path d="M30 46h60l-6 36q-2 10-12 10H48q-10 0-12-10z" class="f-w"/>
+        <path d="M90 54q16 0 12 16q-4 10-16 8"/>
+        <ellipse cx="60" cy="46" rx="30" ry="7" class="c-y f-y"/>
+        <path class="c-p" d="M50 45q10-6 20 0q-10 5-20 0z" stroke-width="2"/>
+        <ellipse cx="60" cy="98" rx="42" ry="7"/>
+        <path d="M18 92l20 4" stroke-width="3"/>
+      </symbol>
+
+      <!-- Tartelette façon Bueno -->
+      <symbol id="d-tartelette" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="58" rx="40" ry="14" class="c-y f-y"/>
+        <path d="M20 58v12q40 26 80 0V58"/>
+        <path d="M24 70v-8M34 76v-8M46 79v-8M60 80v-8M74 79v-8M86 76v-8M96 70v-8" stroke-width="1.6"/>
+        <path class="c-p" d="M30 54l8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8" stroke-width="2.2"/>
+        <path class="c-p" d="M34 62l6-4M80 60l6 4" stroke-width="2"/>
+        <circle cx="48" cy="50" r="3.5"/><circle cx="70" cy="49" r="3.5"/>
+        <ellipse cx="60" cy="98" rx="46" ry="6"/>
+      </symbol>
+
+      <!-- Formules : assiette & couverts -->
+      <symbol id="d-formule" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="62" r="32" class="f-w"/>
+        <circle cx="60" cy="62" r="22" class="c-p"/>
+        <path d="M14 34v18q0 6 6 6M20 34v24M26 34v18q0 6-6 6M20 58v38"/>
+        <path d="M102 34q-10 8-8 26h8M102 34v62"/>
+      </symbol>
+      <symbol id="d-formule3" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="62" r="32" class="f-w"/>
+        <path class="c-y" d="M60 44l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z"/>
+        <path d="M14 34v18q0 6 6 6M20 34v24M26 34v18q0 6-6 6M20 58v38"/>
+        <path d="M102 34q-10 8-8 26h8M102 34v62"/>
+      </symbol>
+      <!-- Menu Kid's -->
+      <symbol id="d-kids" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="60" cy="76" rx="50" ry="22"/>
+        <path class="c-y f-y" d="M22 72l26-8 6 10-26 8z"/>
+        <path class="c-y" d="M60 86l10-18M68 88l8-18M76 86l6-14" stroke-width="3"/>
+        <path d="M88 40v30q0 6 6 6t6-6V40" class="f-w"/>
+        <path class="c-p" d="M88 52h12" stroke-width="2"/>
+        <circle cx="94" cy="34" r="7" class="c-p f-p"/>
+        <path class="c-p" d="M38 40l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z" stroke-width="2"/>
+      </symbol>
+      <symbol id="d-rule" viewBox="0 0 420 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7q20-6 40 0t40 0t40 0t40 0M256 7q20-6 40 0t40 0t40 0t40 0"/>
+        <path d="M210 1l6 6-6 6-6-6z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller à la carte</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./" aria-label="Le Louny, accueil">
+        <span class="brand__name">Le Louny</span>
+        <span class="brand__tag">Brasserie · Bar</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__list" id="nav-list">
+          <li><a class="nav__link" href="./">Accueil</a></li>
+          <li><a class="nav__link" href="./#formules">Formules</a></li>
+          <li><a class="nav__link" href="./#infos">Horaires &amp; accès</a></li>
+        </ul>
+        <a class="header-tel" href="tel:+33189400053" aria-label="Appeler Le Louny au 01 89 40 00 53">
+          <svg aria-hidden="true"><use href="#i-phone"/></svg><span>01 89 40 00 53</span>
+        </a>
+        <a class="btn-carte" href="carte.html" aria-current="page">
+          <svg aria-hidden="true"><use href="#i-carte"/></svg>La carte
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Ouvrir le menu">
+          <svg aria-hidden="true"><use href="#i-burger"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="carte-hero">
+      <div class="wrap">
+        <h1 class="chalk-title">La Carte</h1>
+        <p class="chalk-sub">L’ardoise de la semaine</p>
+        <svg class="chalk-rule" aria-hidden="true"><use href="#d-rule"/></svg>
+        <p>Cuisine de brasserie faite maison, servie midi et soir. L’ardoise évolue au fil des semaines et du marché : demandez les suggestions du jour à notre équipe.</p>
+      </div>
+    </section>
+
+    <nav class="carte-tabs" aria-label="Rubriques de la carte">
+      <div class="wrap">
+        <ul>
+          <li><a href="#entrees">Entrées</a></li>
+          <li><a href="#plats">Plats</a></li>
+          <li><a href="#desserts">Desserts</a></li>
+          <li><a href="#formules-carte">Formules &amp; enfants</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <div class="board">
+
+        <!-- ENTRÉES -->
+        <section class="carte-section" id="entrees" aria-labelledby="t-entrees">
+          <header class="carte-section__head"><h2 id="t-entrees">Nos entrées</h2></header>
+          <ul class="dishes">
+            <li class="dish reveal" style="--i:0">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : bol de soupe à l’oignon gratinée"><use href="#d-gratinee"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Gratinée à l’oignon</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">7 €</p></div>
+              <p class="dish__desc">La soupe à l’oignon d’antan, croûtons et fromage gratiné.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:1">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : tranche de foie gras et pain toasté"><use href="#d-foiegras"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Foie gras mi-cuit maison</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">17 €</p></div>
+              <p class="dish__desc">Nature ou parfumé au Bailey’s, pain toasté.</p>
+              <div class="dish__tags"><span class="tag tag--maison">Fait maison</span></div></div>
+            </li>
+            <li class="dish reveal" style="--i:2">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : œuf mollet en sauce au vin rouge"><use href="#d-oeuf"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Œuf mollet façon meurette</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
+              <p class="dish__desc">Sauce au vin rouge, lardons et croûtons.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:3">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : coquille Saint-Jacques et champignon"><use href="#d-stjacques"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Fricassée de Saint-Jacques</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
+              <p class="dish__desc">Aux champignons et au foie gras.</p></div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- PLATS -->
+        <section class="carte-section" id="plats" aria-labelledby="t-plats">
+          <header class="carte-section__head"><h2 id="t-plats">Nos plats</h2></header>
+          <ul class="dishes">
+            <li class="dish reveal" style="--i:0">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : entrecôte grillée, sauce verte et frites"><use href="#d-entrecote"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Entrecôte grillée façon maison</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">28 €</p></div>
+              <p class="dish__desc">Grillée à point, servie avec sa sauce verte.</p>
+              <div class="dish__tags"><span class="tag tag--maison">Signature</span></div></div>
+            </li>
+            <li class="dish reveal" style="--i:1">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : cuisse de canard et gratin"><use href="#d-canard"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Cuisse de canard confite</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">21 €</p></div>
+              <p class="dish__desc">Gratin dauphinois, sauce au poivre.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:2">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : croque-monsieur, frites et salade"><use href="#d-croque"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Croque-monsieur</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">15 €</p></div>
+              <p class="dish__desc">Frites et salade.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:3">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : cocotte de joue de bœuf mijotée"><use href="#d-joue"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Joue de bœuf au vin rouge</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">19 €</p></div>
+              <p class="dish__desc">Mijotée longuement, purée de patate douce.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:0">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : filet de poisson, crème de sésame et riz noir"><use href="#d-requin"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Requin</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">21 €</p></div>
+              <p class="dish__desc">Crème de sésame, riz noir.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:1">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : risotto, burrata, basilic et citron"><use href="#d-risotto"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Risotto crémeux</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">16 €</p></div>
+              <p class="dish__desc">Citron, basilic et burrata.</p>
+              <div class="dish__tags"><span class="tag tag--veg">Végétarien</span></div></div>
+            </li>
+            <li class="dish reveal" style="--i:2">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : saladier de salade périgourdine"><use href="#d-salade"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Salade périgourdine</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">19 €</p></div>
+              <p class="dish__desc">Foie gras, magret fumé, gésiers, pignons de pin.</p></div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- DESSERTS -->
+        <section class="carte-section" id="desserts" aria-labelledby="t-desserts">
+          <header class="carte-section__head"><h2 id="t-desserts">Nos desserts</h2></header>
+          <ul class="dishes">
+            <li class="dish reveal" style="--i:0">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : pavlova à l’ananas et sorbet"><use href="#d-pavlova"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Pavlova ananas</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
+              <p class="dish__desc">Meringue croustillante, sorbet passion.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:1">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : financier et quartier de citron"><use href="#d-financier"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Financier au citron</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">8 €</p></div>
+              <p class="dish__desc">Moelleux à l’amande, zestes de citron.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:2">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : tasse de cappuccino gourmand"><use href="#d-cappuccino"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Cappuccino</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
+              <p class="dish__desc">Le dessert gourmand servi en tasse.</p></div>
+            </li>
+            <li class="dish reveal" style="--i:3">
+              <span class="dish__illus"><svg role="img" aria-label="Illustration : tartelette chocolat noisette"><use href="#d-tartelette"/></svg></span>
+              <div><div class="dish__line"><h3 class="dish__name">Tartelette façon Bueno</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
+              <p class="dish__desc">Chocolat et noisette.</p></div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- FORMULES -->
+        <section class="carte-section" id="formules-carte" aria-labelledby="t-formules">
+          <header class="carte-section__head"><h2 id="t-formules">Formules du midi</h2></header>
+          <div class="formules-board">
+            <div class="fb reveal" style="--i:0">
+              <svg aria-hidden="true"><use href="#d-formule"/></svg>
+              <h3>Entrée + plat<br>ou plat + dessert</h3>
+              <p class="fb__price">19,90 €</p>
+            </div>
+            <div class="fb reveal" style="--i:1">
+              <svg aria-hidden="true"><use href="#d-formule3"/></svg>
+              <h3>Entrée + plat<br>+ dessert</h3>
+              <p class="fb__price">24,90 €</p>
+            </div>
+            <div class="fb reveal" style="--i:2">
+              <svg aria-hidden="true"><use href="#d-kids"/></svg>
+              <h3>Menu Kid’s</h3>
+              <p>Poisson pané ou steak frites, un sirop, une boule de glace.</p>
+              <p class="fb__price">10 €</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="carte-foot">
+        <div>
+          <p>Prix nets en euros, service compris. La liste des allergènes est disponible sur simple demande.</p>
+          <p>Carte susceptible d’évoluer selon les arrivages. Suivez l’ardoise chaque semaine sur <a href="https://www.instagram.com/le.louny/" target="_blank" rel="noopener" style="color:var(--chalk)">Instagram @le.louny</a>.</p>
+        </div>
+        <div class="carte-foot__actions">
+          <button class="btn btn--light" type="button" data-print><svg aria-hidden="true"><use href="#i-print"/></svg>Imprimer la carte</button>
+          <a class="btn btn--chalk" href="tel:+33189400053"><svg aria-hidden="true"><use href="#i-phone"/></svg>Réserver</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./"><span class="brand__name">Le Louny</span><span class="brand__tag">Brasserie · Bar</span></a>
+          <p style="margin-top:var(--s-4);max-width:36ch">Cuisine de brasserie faite maison, midi et soir, au cœur de Moret-sur-Loing.</p>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li>16 rue des Granges<br>77250 Moret-Loing-et-Orvanne</li>
+            <li><a href="tel:+33189400053">01 89 40 00 53</a></li>
+            <li><a href="mailto:lelouny.moret@gmail.com">lelouny.moret@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Explorer</h2>
+          <ul>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="./#formules">Formules du midi</a></li>
+            <li><a href="./#infos">Horaires &amp; accès</a></li>
+            <li><a class="footer-social" href="https://www.instagram.com/le.louny/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Le Louny · L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+        <p>Illustrations dessinées pour Le Louny.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn-carte" href="./"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg>Accueil</a>
+    <a class="btn" href="tel:+33189400053"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
