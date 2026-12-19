@@ -29,6 +29,7 @@
       <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
       <symbol id="i-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
       <symbol id="i-carte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></symbol>
       <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
       <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
       <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
@@ -289,26 +290,30 @@
         <section class="carte-section" id="entrees" aria-labelledby="t-entrees">
           <header class="carte-section__head"><h2 id="t-entrees">Nos entrées</h2></header>
           <ul class="dishes">
-            <li class="dish reveal" style="--i:0">
+            <li class="dish reveal" data-dish="gratinee" style="--i:0">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : bol de soupe à l’oignon gratinée"><use href="#d-gratinee"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Gratinée à l’oignon</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">7 €</p></div>
-              <p class="dish__desc">Soupe à l’oignon, croûtons et fromage gratiné.</p></div>
+              <p class="dish__desc">Soupe à l’oignon, croûtons et fromage gratiné.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:1">
+            <li class="dish reveal" data-dish="foiegras" style="--i:1">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : tranche de foie gras et pain toasté"><use href="#d-foiegras"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Foie gras mi-cuit maison</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">17 €</p></div>
               <p class="dish__desc">Nature ou parfumé au Bailey’s, pain toasté.</p>
-              <div class="dish__tags"><span class="tag tag--maison">Fait maison</span></div></div>
+              <div class="dish__tags"><span class="tag tag--maison">Fait maison</span></div>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:2">
+            <li class="dish reveal" data-dish="oeuf" style="--i:2">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : œuf mollet en sauce au vin rouge"><use href="#d-oeuf"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Œuf mollet façon meurette</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
-              <p class="dish__desc">Sauce au vin rouge, lardons et croûtons.</p></div>
+              <p class="dish__desc">Sauce au vin rouge, lardons et croûtons.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:3">
+            <li class="dish reveal" data-dish="stjacques" style="--i:3">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : coquille Saint-Jacques et champignon"><use href="#d-stjacques"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Fricassée de Saint-Jacques</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
-              <p class="dish__desc">Aux champignons et au foie gras.</p></div>
+              <p class="dish__desc">Aux champignons et au foie gras.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
           </ul>
         </section>
@@ -317,42 +322,49 @@
         <section class="carte-section" id="plats" aria-labelledby="t-plats">
           <header class="carte-section__head"><h2 id="t-plats">Nos plats</h2></header>
           <ul class="dishes">
-            <li class="dish reveal" style="--i:0">
+            <li class="dish reveal" data-dish="entrecote" style="--i:0">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : entrecôte grillée, sauce verte et frites"><use href="#d-entrecote"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Entrecôte grillée façon maison</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">28 €</p></div>
               <p class="dish__desc">Grillée à point, servie avec sa sauce verte.</p>
-              <div class="dish__tags"><span class="tag tag--maison">Signature</span></div></div>
+              <div class="dish__tags"><span class="tag tag--maison">Signature</span></div>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:1">
+            <li class="dish reveal" data-dish="canard" style="--i:1">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : cuisse de canard et gratin"><use href="#d-canard"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Cuisse de canard confite</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">21 €</p></div>
-              <p class="dish__desc">Gratin dauphinois, sauce au poivre.</p></div>
+              <p class="dish__desc">Gratin dauphinois, sauce au poivre.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:2">
+            <li class="dish reveal" data-dish="croque" style="--i:2">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : croque-monsieur, frites et salade"><use href="#d-croque"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Croque-monsieur</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">15 €</p></div>
-              <p class="dish__desc">Frites et salade.</p></div>
+              <p class="dish__desc">Frites et salade.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:3">
+            <li class="dish reveal" data-dish="joue" style="--i:3">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : cocotte de joue de bœuf mijotée"><use href="#d-joue"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Joue de bœuf au vin rouge</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">19 €</p></div>
-              <p class="dish__desc">Mijotée longuement, purée de patate douce.</p></div>
+              <p class="dish__desc">Mijotée longuement, purée de patate douce.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:0">
+            <li class="dish reveal" data-dish="requin" style="--i:0">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : filet de poisson, crème de sésame et riz noir"><use href="#d-requin"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Requin</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">21 €</p></div>
-              <p class="dish__desc">Crème de sésame, riz noir.</p></div>
+              <p class="dish__desc">Crème de sésame, riz noir.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:1">
+            <li class="dish reveal" data-dish="risotto" style="--i:1">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : risotto, burrata, basilic et citron"><use href="#d-risotto"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Risotto crémeux</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">16 €</p></div>
               <p class="dish__desc">Citron, basilic et burrata.</p>
-              <div class="dish__tags"><span class="tag tag--veg">Végétarien</span></div></div>
+              <div class="dish__tags"><span class="tag tag--veg">Végétarien</span></div>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:2">
+            <li class="dish reveal" data-dish="salade" style="--i:2">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : saladier de salade périgourdine"><use href="#d-salade"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Salade périgourdine</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">19 €</p></div>
-              <p class="dish__desc">Foie gras, magret fumé, gésiers, pignons de pin.</p></div>
+              <p class="dish__desc">Foie gras, magret fumé, gésiers, pignons de pin.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
           </ul>
         </section>
@@ -361,25 +373,29 @@
         <section class="carte-section" id="desserts" aria-labelledby="t-desserts">
           <header class="carte-section__head"><h2 id="t-desserts">Nos desserts</h2></header>
           <ul class="dishes">
-            <li class="dish reveal" style="--i:0">
+            <li class="dish reveal" data-dish="pavlova" style="--i:0">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : pavlova à l’ananas et sorbet"><use href="#d-pavlova"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Pavlova ananas</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
-              <p class="dish__desc">Meringue croustillante, sorbet passion.</p></div>
+              <p class="dish__desc">Meringue croustillante, sorbet passion.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:1">
+            <li class="dish reveal" data-dish="financier" style="--i:1">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : financier et quartier de citron"><use href="#d-financier"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Financier au citron</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">8 €</p></div>
-              <p class="dish__desc">Moelleux à l’amande, zestes de citron.</p></div>
+              <p class="dish__desc">Moelleux à l’amande, zestes de citron.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:2">
+            <li class="dish reveal" data-dish="cappuccino" style="--i:2">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : tasse de cappuccino gourmand"><use href="#d-cappuccino"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Cappuccino</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
-              <p class="dish__desc">Le dessert gourmand servi en tasse.</p></div>
+              <p class="dish__desc">Le dessert gourmand servi en tasse.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
-            <li class="dish reveal" style="--i:3">
+            <li class="dish reveal" data-dish="tartelette" style="--i:3">
               <span class="dish__illus"><svg role="img" aria-label="Illustration : tartelette chocolat noisette"><use href="#d-tartelette"/></svg></span>
               <div><div class="dish__line"><h3 class="dish__name">Tartelette façon Bueno</h3><span class="dish__dots" aria-hidden="true"></span><p class="dish__price">9 €</p></div>
-              <p class="dish__desc">Chocolat et noisette.</p></div>
+              <p class="dish__desc">Chocolat et noisette.</p>
+              <button class="dish__3d" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir le montage en 3D</button></div>
             </li>
           </ul>
         </section>
@@ -459,5 +475,6 @@
   </div>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/carte-3d.js" defer></script>
 </body>
 </html>

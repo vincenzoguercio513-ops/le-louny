@@ -1,0 +1,12 @@
+{
+  "name": "louny-dish3d",
+  "private": true,
+  "description": "Montage 3D des plats de la carte. Source : src.js, sortie : assets/js/dish3d.js",
+  "scripts": {
+    "build": "esbuild src.js --bundle --format=esm --minify --target=es2019 --legal-comments=none --outfile=../../assets/js/dish3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "0.187.0"
+  }
+}

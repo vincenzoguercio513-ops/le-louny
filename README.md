@@ -8,6 +8,20 @@ Site statique de **Le Louny**, brasserie & bar place de l’Hôtel de Ville à M
 
 Aucune étape de build : HTML, CSS et JavaScript natifs. Hébergé sur Render (static site, plan gratuit) via `render.yaml`.
 
+## Montage des plats en 3D
+Sur `carte.html`, un clic sur un plat ouvre son montage en 3D, étape par étape.
+- `assets/js/carte-3d.js` : ouvre la fenêtre et charge le moteur au premier clic seulement
+- `assets/js/dish3d.js` : moteur 3D compilé (three.js), ne pas modifier à la main
+- `tools/dish3d/src.js` : source des 15 plats (formes, couleurs, étapes)
+
+Après une modification de `src.js` :
+
+```
+cd tools/dish3d && npm install && npm run build
+```
+
+Pour un nouveau plat : ajouter une entrée dans `DISHES` (dans `src.js`) et `data-dish="cle"` sur son `<li>` dans `carte.html`.
+
 ## Mettre la carte à jour
 Les plats et les prix sont directement dans `carte.html` (et l’aperçu dans la section « ardoise » de `index.html`). Modifier, committer, pousser : Render redéploie tout seul.
 
