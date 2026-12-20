@@ -5,6 +5,9 @@ Site statique de **Le Louny**, brasserie & bar place de l’Hôtel de Ville à M
 - `index.html` : accueil (la maison, ardoise de la semaine, formules du midi, avis, horaires & accès)
 - `carte.html` : la carte complète, illustrée plat par plat à la craie (imprimable)
 - `assets/` : styles, script et images
+- `robots.txt`, `sitemap.xml`, `llms.txt` (résumé pour les moteurs d’IA), `404.html`
+
+Référencement : les adresses complètes (canonique, images de partage, sitemap, llms.txt, données structurées) utilisent `https://le-louny.onrender.com`. À remplacer partout le jour où le site a son propre nom de domaine. Si la carte change, mettre aussi à jour `llms.txt` et le bloc « Menu » en tête de `carte.html`.
 
 Aucune étape de build : HTML, CSS et JavaScript natifs. Hébergé sur Render (static site, plan gratuit) via `render.yaml`.
 

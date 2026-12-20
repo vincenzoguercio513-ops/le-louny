@@ -595,3 +595,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (prefers-reduced-motion: reduce) { .d3[open] { animation: none; } }
 @media print { .dish__3d { display: none !important; } }
+
+/* --------------------------------------------------------------- Questions fréquentes */
+.faq-section { padding-top: 0; }
+.faq { display: grid; gap: var(--s-3); max-width: 860px; }
+.faq__item { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: border-color .2s; }
+.faq__item[open] { border-color: var(--bordeaux); }
+.faq__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bordeaux-soft); color: var(--bordeaux); font-size: 1.2rem; line-height: 1; transition: transform .25s var(--ease-out); }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--radius); }
+.faq__item p { padding: 0 var(--s-5) var(--s-5); color: var(--ink-soft); max-width: 70ch; }
+.chalk-title__sub { display: block; font-size: .42em; line-height: 1.1; color: var(--chalk); margin-top: .15em; }

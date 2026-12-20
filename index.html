@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Le Louny, brasserie et bar à Moret-sur-Loing</title>
-  <meta name="description" content="Le Louny, brasserie et bar place de l’Hôtel de Ville à Moret-Loing-et-Orvanne. Cuisine de brasserie faite maison midi et soir, formules du midi à partir de 19,90 €. Réservation au 01 89 40 00 53.">
+  <meta name="description" content="Brasserie et bar à Moret-sur-Loing, place de l’Hôtel de Ville. Cuisine maison midi et soir, formules dès 19,90 €. Réservation au 01 89 40 00 53.">
   <meta name="theme-color" content="#7b1e2a">
-  <link rel="canonical" href="./">
+  <link rel="canonical" href="https://le-louny.onrender.com/">
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="Le Louny, brasserie et bar à Moret-sur-Loing">
   <meta property="og:description" content="Cuisine de brasserie faite maison, midi et soir, au cœur de la cité médiévale de Moret-sur-Loing.">
-  <meta property="og:image" content="assets/img/entrecote.webp">
+  <meta property="og:url" content="https://le-louny.onrender.com/">
+  <meta property="og:image" content="https://le-louny.onrender.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Entrecôte grillée et frites au Louny">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -19,33 +24,160 @@
   <link rel="stylesheet" href="assets/css/style.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Le Louny",
-    "description": "Brasserie et bar : cuisine de brasserie faite maison, midi et soir.",
-    "servesCuisine": ["Française", "Brasserie"],
-    "priceRange": "€€",
-    "telephone": "+33189400053",
-    "email": "lelouny.moret@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "16 rue des Granges, place de l’Hôtel de Ville",
-      "postalCode": "77250",
-      "addressLocality": "Moret-Loing-et-Orvanne",
-      "addressCountry": "FR"
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://le-louny.onrender.com/#restaurant",
+  "name": "Le Louny",
+  "description": "Brasserie et bar : cuisine de brasserie faite maison, midi et soir.",
+  "url": "https://le-louny.onrender.com/",
+  "image": [
+    "https://le-louny.onrender.com/assets/img/og-image.jpg"
+  ],
+  "servesCuisine": [
+    "Française",
+    "Brasserie"
+  ],
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "telephone": "+33189400053",
+  "email": "lelouny.moret@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "16 rue des Granges, place de l’Hôtel de Ville",
+    "postalCode": "77250",
+    "addressLocality": "Moret-Loing-et-Orvanne",
+    "addressCountry": "FR",
+    "addressRegion": "Île-de-France"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 48.3734122,
+    "longitude": 2.8166717
+  },
+  "hasMap": "https://www.google.com/maps/place/Le+Louny/@48.3734122,2.8166717,17z/data=!4m6!3m5!1s0x47ef5f0029073f0d:0xf058f6355b895fba!8m2!3d48.3734122!4d2.8166717!16s%2Fg%2F11z4hxjy3f",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "15:00"
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 48.3734122, "longitude": 2.8166717 },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "15:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "18:00", "closes": "21:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "21:00" }
-    ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.5", "reviewCount": "128" },
-    "acceptsReservations": "True",
-    "hasMenu": "carte.html",
-    "sameAs": ["https://www.instagram.com/le.louny/"]
-  }
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "18:00",
+      "closes": "21:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
+  "acceptsReservations": "True",
+  "hasMenu": "https://le-louny.onrender.com/carte.html",
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Terrasse",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Chiens acceptés",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Entrée accessible aux personnes à mobilité réduite",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Parking gratuit à proximité",
+      "value": true
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/le.louny/"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quels sont les horaires du Louny ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le Louny est ouvert du mardi au vendredi de 10h à 15h et de 18h à 21h, et le samedi de 10h à 21h. Il est fermé le dimanche et le lundi. Les jours fériés, les horaires peuvent changer : appelez le 01 89 40 00 53 pour vérifier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment réserver une table ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les réservations se font par téléphone au 01 89 40 00 53. Pour un groupe ou une demande particulière, vous pouvez aussi écrire à lelouny.moret@gmail.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûtent les formules du midi ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Du mardi au samedi midi, la formule entrée et plat ou plat et dessert coûte 19,90 €, la formule entrée, plat et dessert 24,90 €. Le menu enfant est à 10 €."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les chiens sont-ils acceptés ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, les chiens sont les bienvenus au Louny."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le restaurant est-il accessible et où se garer ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L’entrée est accessible aux personnes à mobilité réduite et un parking gratuit se trouve à proximité immédiate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Y a-t-il une terrasse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, aux beaux jours, la terrasse s’installe sur la place de l’Hôtel de Ville, sous le store bordeaux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où se trouve Le Louny ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Au 16 rue des Granges, place de l’Hôtel de Ville, 77250 Moret-Loing-et-Orvanne, au cœur de la cité médiévale de Moret-sur-Loing."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -347,6 +479,25 @@
       </div>
     </section>
 
+    <!-- QUESTIONS FRÉQUENTES -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">Bon à savoir</p>
+          <h2 class="section__title" id="faq-title">Questions fréquentes</h2>
+        </div>
+        <div class="faq reveal">
+          <details class="faq__item"><summary>Quels sont les horaires du Louny ?</summary><p>Le Louny est ouvert du mardi au vendredi de 10h à 15h et de 18h à 21h, et le samedi de 10h à 21h. Il est fermé le dimanche et le lundi. Les jours fériés, les horaires peuvent changer : appelez le 01 89 40 00 53 pour vérifier.</p></details>
+          <details class="faq__item"><summary>Comment réserver une table ?</summary><p>Les réservations se font par téléphone au 01 89 40 00 53. Pour un groupe ou une demande particulière, vous pouvez aussi écrire à lelouny.moret@gmail.com.</p></details>
+          <details class="faq__item"><summary>Combien coûtent les formules du midi ?</summary><p>Du mardi au samedi midi, la formule entrée et plat ou plat et dessert coûte 19,90 €, la formule entrée, plat et dessert 24,90 €. Le menu enfant est à 10 €.</p></details>
+          <details class="faq__item"><summary>Les chiens sont-ils acceptés ?</summary><p>Oui, les chiens sont les bienvenus au Louny.</p></details>
+          <details class="faq__item"><summary>Le restaurant est-il accessible et où se garer ?</summary><p>L’entrée est accessible aux personnes à mobilité réduite et un parking gratuit se trouve à proximité immédiate.</p></details>
+          <details class="faq__item"><summary>Y a-t-il une terrasse ?</summary><p>Oui, aux beaux jours, la terrasse s’installe sur la place de l’Hôtel de Ville, sous le store bordeaux.</p></details>
+          <details class="faq__item"><summary>Où se trouve Le Louny ?</summary><p>Au 16 rue des Granges, place de l’Hôtel de Ville, 77250 Moret-Loing-et-Orvanne, au cœur de la cité médiévale de Moret-sur-Loing.</p></details>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA FINAL -->
     <section class="section slate cta-final" aria-labelledby="cta-title">
       <div class="wrap reveal">
@@ -381,6 +532,7 @@
             <li><a href="carte.html">La carte</a></li>
             <li><a href="#formules">Formules du midi</a></li>
             <li><a href="#infos">Horaires et accès</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
             <li><a class="footer-social" href="https://www.instagram.com/le.louny/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>Instagram</a></li>
           </ul>
         </div>
