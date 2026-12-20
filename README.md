@@ -33,3 +33,7 @@ Les plats et les prix sont directement dans `carte.html` (et l’aperçu dans la
 - Photos des plats : Unsplash (licence Unsplash), à remplacer idéalement par les photos du restaurant
 - Polices : Playfair Display SC, Karla, Caveat (licence OFL), hébergées dans `assets/fonts` pour ne rien charger depuis Google
 - Plan d’accès Google Maps : chargé seulement après accord du visiteur (`assets/js/consent.js`)
+
+## Politique cookies
+
+`cookies.html` décrit ce que le site enregistre. Si un nouvel outil tiers est ajouté (statistiques, réservation en ligne, vidéo), il faut l’ajouter au tableau de cette page et le bloquer derrière un accord, comme le plan Google Maps (`assets/js/consent.js`).

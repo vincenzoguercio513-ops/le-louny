@@ -608,3 +608,28 @@ ul { margin: 0; padding: 0; list-style: none; }
 .faq__item summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--radius); }
 .faq__item p { padding: 0 var(--s-5) var(--s-5); color: var(--ink-soft); max-width: 70ch; }
 .chalk-title__sub { display: block; font-size: .42em; line-height: 1.1; color: var(--chalk); margin-top: .15em; }
+
+/* Page Politique cookies */
+.legal-hero { padding-bottom: 0; }
+.legal-hero .eyebrow { color: var(--bordeaux); }
+.legal-body { padding-top: var(--s-6); }
+.legal > * { max-width: 72ch; }
+.legal > .legal__table { max-width: 90ch; }
+.legal h2 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-top: var(--s-7, 3rem); margin-bottom: var(--s-3); }
+.legal h2:first-child { margin-top: 0; }
+.legal p + p { margin-top: var(--s-3); }
+.legal a { text-underline-offset: 3px; }
+.legal__table { overflow-x: auto; margin-block: var(--s-4); }
+.legal table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 560px; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
+.legal th { font-weight: 700; }
+.legal code { font-size: .9em; word-break: break-all; }
+.legal__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
+.legal__actions [hidden] { display: none; }
+@media (max-width: 640px) {
+  .legal table { min-width: 0; }
+  .legal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .legal tr { display: block; padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+  .legal td { display: block; border: 0; padding: .25rem 0; }
+  .legal td::before { content: attr(data-label); display: block; font-weight: 700; font-size: .8rem; color: var(--ink-soft); }
+}

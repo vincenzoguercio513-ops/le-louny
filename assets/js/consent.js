@@ -20,7 +20,8 @@
   }
 
   var boxes = document.querySelectorAll("[data-consent-src]");
-  var revoke = document.querySelector('[data-consent="revoke"]');
+  var revokes = document.querySelectorAll('[data-consent="revoke"]');
+  var status = document.querySelector("[data-consent-status]");
 
   function load() {
     boxes.forEach(function (box) {
@@ -35,7 +36,9 @@
       box.appendChild(iframe);
       box.classList.add("is-loaded");
     });
-    if (revoke) revoke.hidden = false;
+    revokes.forEach(function (el) { el.hidden = false; });
+    document.querySelectorAll('[data-consent-hide-when="on"]').forEach(function (el) { el.hidden = true; });
+    if (status) status.innerHTML = "Plan Google Maps : <strong>accepté</strong>.";
   }
 
   document.addEventListener("click", function (e) {
