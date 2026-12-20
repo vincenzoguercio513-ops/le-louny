@@ -8,12 +8,13 @@ import {
   EdgesGeometry, BufferGeometry, Float32BufferAttribute,
   LatheGeometry, CylinderGeometry, SphereGeometry, TorusGeometry, BoxGeometry, PlaneGeometry,
   CapsuleGeometry, ExtrudeGeometry, ShapeGeometry, Shape, Vector2, Vector3, Color,
-  DoubleSide, PCFShadowMap, SRGBColorSpace, ACESFilmicToneMapping, MathUtils
+  DoubleSide, VSMShadowMap, MeshPhysicalMaterial, PMREMGenerator, RepeatWrapping, SRGBColorSpace, ACESFilmicToneMapping, MathUtils
 } from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /* ------------------------------------------------------------------ outils */
 const CHALK = 0xf2eee6;
-const lineMat = new LineBasicMaterial({ color: CHALK, transparent: true, opacity: 0.5 });
+const lineMat = new LineBasicMaterial({ color: CHALK, transparent: true, opacity: 0.28 });
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -42,14 +43,75 @@ function noisy(geo, amp, seed = 1, only) {
   geo.computeVertexNormals();
   return geo;
 }
+/* Matières dessinées : chaque couleur d'ingrédient reçoit un grain (croûte, mie,
+   gratiné, riz, fibres de viande…) peint dans un canevas, servant de couleur et de relief. */
+const TEX = {}, texCache = {};
+const GLOSS = {};
+function paint(kind, hex) {
+  const key = kind + hex;
+  if (texCache[key]) return texCache[key];
+  const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d"), rr = rng(hex % 9973 + kind.length);
+  const base = new Color(hex), css = col => "#" + col.getHexString();
+  const dark = base.clone().multiplyScalar(0.55), deep = base.clone().multiplyScalar(0.35), light = base.clone().lerp(new Color(0xffffff), 0.35);
+  x.fillStyle = css(base); x.fillRect(0, 0, N, N);
+  const around = (px, py, rad, fn) => { for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) if (px + ox > -rad && px + ox < N + rad && py + oy > -rad && py + oy < N + rad) fn(px + ox, py + oy); };
+  const dot = (col, a, r0, r1, n) => {
+    for (let i = 0; i < n; i++) {
+      const px = rr() * N, py = rr() * N, rad = r0 + (r1 - r0) * rr(), al = a * (0.4 + 0.6 * rr());
+      around(px, py, rad, (X, Y) => {
+        const g = x.createRadialGradient(X, Y, 0, X, Y, rad);
+        g.addColorStop(0, `rgba(${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)},${al})`);
+        g.addColorStop(1, `rgba(${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)},0)`);
+        x.fillStyle = g; x.beginPath(); x.arc(X, Y, rad, 0, Math.PI * 2); x.fill();
+      });
+    }
+  };
+  if (kind === "grill") {
+    dot(deep, 0.5, 14, 40, 40); dot(dark, 0.4, 2, 6, 200); dot(light, 0.25, 1, 3, 100);
+    x.save(); x.rotate(Math.PI / 4); x.strokeStyle = "#1e0f08"; x.lineCap = "round";
+    for (let k = -8; k < 8; k++) { x.globalAlpha = 0.85; x.lineWidth = 7; x.beginPath(); x.moveTo(k * 45.25, -400); x.lineTo(k * 45.25, 400); x.stroke(); x.globalAlpha = 0.3; x.lineWidth = 14; x.stroke(); }
+    x.restore(); x.globalAlpha = 1;
+  } else if (kind === "crust") { dot(dark, 0.35, 10, 30, 40); dot(deep, 0.35, 1.5, 5, 260); dot(light, 0.4, 1, 4, 160); }
+  else if (kind === "sear") { dot(deep, 0.55, 14, 40, 45); dot(dark, 0.4, 2, 6, 200); dot(light, 0.25, 1, 3, 120); }
+  else if (kind === "crumb") { dot(light, 0.4, 6, 20, 40); dot(dark, 0.45, 1, 3.5, 520); }
+  else if (kind === "gratin") { dot(new Color(0xa0581a), 0.75, 6, 26, 55); dot(new Color(0x6e3a12), 0.5, 2, 6, 90); dot(light, 0.45, 1, 4, 200); }
+  else if (kind === "grain") {
+    for (let i = 0; i < 520; i++) {
+      const px = rr() * N, py = rr() * N, a = rr() * Math.PI, col = rr() < 0.5 ? light : dark;
+      around(px, py, 8, (X, Y) => { x.save(); x.translate(X, Y); x.rotate(a); x.fillStyle = css(col); x.globalAlpha = 0.55 + 0.4 * rr(); x.beginPath(); x.ellipse(0, 0, 6.5, 2.6, 0, 0, Math.PI * 2); x.fill(); x.restore(); });
+    }
+    x.globalAlpha = 1;
+  } else if (kind === "fiber") {
+    for (let i = 0; i < 170; i++) {
+      const y0 = rr() * N, col = rr() < 0.55 ? dark : light; x.strokeStyle = css(col); x.globalAlpha = 0.18 + 0.25 * rr(); x.lineWidth = 1 + rr() * 2.5;
+      x.beginPath(); for (let k = 0; k <= 16; k++) { const X = k * N / 16, Y = y0 + Math.sin(k * 0.8 + i) * 3; if (k) x.lineTo(X, Y); else x.moveTo(X, Y); } x.stroke();
+    }
+    x.globalAlpha = 1; dot(deep, 0.3, 10, 30, 14);
+  } else { dot(dark, 0.22, 1, 3, 380); dot(light, 0.3, 4, 14, 50); }
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace; t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 4;
+  const bump = new CanvasTexture(c); bump.wrapS = bump.wrapT = RepeatWrapping;
+  if (kind === "grill") { t.repeat.set(0.45, 0.45); bump.repeat.set(0.45, 0.45); }
+  texCache[key] = { map: t, bump };
+  return texCache[key];
+}
 function mat(color, o = {}) {
-  return new MeshStandardMaterial(Object.assign({ color, roughness: 0.78, metalness: 0, flatShading: true }, o));
+  const kind = o.tex || TEX[color];
+  const opts = Object.assign({ color, roughness: 0.62, metalness: 0, flatShading: false }, o);
+  delete opts.tex;
+  if (GLOSS[color] && !o.tex) return new MeshPhysicalMaterial(Object.assign(opts, { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 }));
+  if (kind) {
+    const k = paint(kind, color);
+    Object.assign(opts, { color: 0xffffff, map: k.map, bumpMap: k.bump, bumpScale: kind === "grain" || kind === "crumb" ? 2.2 : 1.4 });
+  }
+  return new MeshStandardMaterial(opts);
 }
 /* Mesh avec ombres et, si demandé, contour « craie » sur les arêtes vives. */
 function mesh(geo, material, { edges = false, angle = 28, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1 } = {}) {
   const m = new Mesh(geo, material);
   m.castShadow = true; m.receiveShadow = true;
-  if (edges) m.add(new LineSegments(new EdgesGeometry(geo, angle), lineMat));
+  if (edges && geo.type === "LatheGeometry") m.add(new LineSegments(new EdgesGeometry(geo, angle), lineMat));
   m.position.set(x, y, z); m.rotation.set(rx, ry, rz);
   if (typeof s === "number") m.scale.setScalar(s); else m.scale.set(s[0], s[1], s[2]);
   return m;
@@ -68,9 +130,12 @@ function roundedBox(w, h, d, r = 0.06) {
   return g;
 }
 /* Galette aplatie à la forme libre (steak, filet…), posée à plat. */
-function slab(points, thick, bevel = 0.06) {
-  const s = new Shape(points.map(([x, y]) => new Vector2(x, y)));
-  const g = new ExtrudeGeometry(s, { depth: thick, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 6 });
+function slab(points, thick, bevel = 0.06, smooth = false) {
+  const v = points.map(([x, y]) => new Vector2(x, y));
+  let s;
+  if (smooth) { s = new Shape(); s.moveTo(v[0].x, v[0].y); s.splineThru(v.slice(1).concat([v[0]])); }
+  else s = new Shape(v);
+  const g = new ExtrudeGeometry(s, { depth: thick, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: smooth ? 64 : 6, steps: 1 });
   g.rotateX(-Math.PI / 2);
   return g;
 }
@@ -110,7 +175,7 @@ function scatter(n, make, area, yBase, seed) {
 }
 
 /* ------------------------------------------------------------------ vaisselle */
-const PORC = mat(0xf4efe6, { side: DoubleSide, roughness: 0.45, flatShading: false });
+const PORC = new MeshPhysicalMaterial({ color: 0xf6f1e8, side: DoubleSide, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.12 });
 function plate() { // dessus à y = 0.13
   return mesh(lathe([[0, 0], [1.4, 0], [1.5, 0.05], [2.25, 0.22], [2.35, 0.28], [2.27, 0.29], [1.5, 0.13], [0, 0.13]]), PORC, { edges: true, angle: 20 });
 }
@@ -124,10 +189,10 @@ function soupBowl() { // fond à y = 0.2, bord à 1.1
   return g;
 }
 function saladBowl() { // fond à y = 0.25
-  return mesh(lathe([[0, 0], [0.9, 0], [1.0, 0.06], [1.75, 0.8], [2.05, 1.25], [1.95, 1.27], [1.62, 0.82], [0.92, 0.25], [0, 0.25]]), mat(0xe9dfcf, { side: DoubleSide, roughness: 0.35, flatShading: false }), { edges: true, angle: 20 });
+  return mesh(lathe([[0, 0], [0.9, 0], [1.0, 0.06], [1.75, 0.8], [2.05, 1.25], [1.95, 1.27], [1.62, 0.82], [0.92, 0.25], [0, 0.25]]), new MeshPhysicalMaterial({ color: 0xece3d4, side: DoubleSide, roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.12 }), { edges: true, angle: 20 });
 }
 function cocotte() { // fond à y = 0.16, bord à 1
-  const red = mat(0x7b1e2a, { side: DoubleSide, roughness: 0.5, flatShading: false });
+  const red = new MeshPhysicalMaterial({ color: 0x7b1e2a, side: DoubleSide, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.1 });
   const g = new Group();
   g.add(mesh(lathe([[0, 0], [1.42, 0], [1.5, 0.08], [1.5, 1.0], [1.38, 1.0], [1.38, 0.16], [0, 0.16]]), red, { edges: true, angle: 20 }));
   for (const sx of [-1, 1]) g.add(mesh(roundedBox(0.4, 0.14, 0.6, 0.06), red, { x: sx * 1.62, y: 0.82 }));
@@ -168,15 +233,23 @@ function shell() { // coquille Saint-Jacques : intérieur à y = shellY(x, z)
 const C = {
   onion: 0xe9d7a2, crouton: 0xc98d3c, cheese: 0xe6b04c, soup: 0x9a5a2a, foie: 0xe7b59a, toast: 0xcf9448,
   wine: 0x5c1420, lardon: 0xd9837a, eggW: 0xf8f4ea, yolk: 0xf2a332, mush: 0xc9ad86, scallop: 0xf4ecdc, sear: 0xc98a3c,
-  steak: 0x8a4a2e, grill: 0x2e1a12, fry: 0xf0c55a, green: 0x6f9e3c, duck: 0xa9652e, bone: 0xefe5d0, cream: 0xf1e2b8,
+  steak: 0x7c3f24, grill: 0x2e1a12, fry: 0xe8b241, green: 0x6f9e3c, duck: 0xa9652e, bone: 0xefe5d0, cream: 0xf1e2b8,
   pepper: 0x5e3a22, bread: 0xf0d9a8, crust: 0xc28a45, ham: 0xeba3a3, salad: 0x7fb24a, salad2: 0x5d9638, puree: 0xe8853a,
   joue: 0x5a2a1c, sesame: 0xe6d1a3, riz: 0x2c2331, shark: 0xece5d9, risotto: 0xeedaa4, burrata: 0xfbf8f0, basil: 0x3f8a36,
   lemon: 0xf2d24a, gizzard: 0x6a3726, magret: 0xb8454a, fat: 0xf3e6d6, pine: 0xf0e0b8, meringue: 0xf8f1e4, pine2: 0xf3c64a,
   sorbet: 0xf0a12b, financier: 0xd7a255, coffee: 0x8a5a3a, milk: 0xfbf7ef, cacao: 0x5a3420, tart: 0xd9a35c, praline: 0xa5703e,
   choc: 0x3b2418, nut: 0xa0683a
 };
+Object.assign(TEX, {
+  [C.crouton]: "crust", [C.toast]: "crust", [C.tart]: "crust", [C.financier]: "crust", [C.duck]: "crust", [C.sear]: "crust", [C.fry]: "crust",
+  [C.bread]: "crumb", [C.cheese]: "gratin", [C.riz]: "grain", [C.risotto]: "grain",
+  [C.joue]: "sear", [C.shark]: "fiber", [C.magret]: "fiber", [C.steak]: "sear", [C.ham]: "speckle",
+  [C.foie]: "speckle", [C.mush]: "speckle", [C.meringue]: "speckle", [C.puree]: "speckle", [C.gizzard]: "sear", [C.nut]: "crust",
+  [C.scallop]: "speckle", [C.milk]: "speckle", [C.lardon]: "fiber", [C.onion]: "fiber", [C.cream]: "speckle", [C.pine2]: "fiber", [C.coffee]: "speckle"
+});
+[C.wine, C.soup, C.pepper, C.choc, C.sorbet, C.yolk, C.green, C.sesame].forEach(c => { GLOSS[c] = true; });
 const fries = (n, area, y, seed) => scatter(n, (x, yy, z, i) =>
-  mesh(new BoxGeometry(0.13, 0.13, rnd(0.7, 1.0)), mat(C.fry), { x, y: yy + 0.07 + (i % 4) * 0.1, z, ry: rnd(0, Math.PI), rx: rnd(-0.25, 0.25) }), area, y, seed);
+  mesh(roundedBox(0.14, 0.14, rnd(0.7, 1.0), 0.04), mat(C.fry), { x, y: yy + 0.07 + (i % 4) * 0.1, z, ry: rnd(0, Math.PI), rx: rnd(-0.25, 0.25) }), area, y, seed);
 const leaves = (n, area, y, seed, colors = [C.salad, C.salad2], size = 0.9) => scatter(n, (x, yy, z, i) =>
   mesh(leafGeo(size * rnd(0.8, 1.15), size * 0.45, 0.35, i), mat(colors[i % colors.length], { side: DoubleSide }), { x, y: yy + (i % 3) * 0.07, z, ry: rnd(0, Math.PI * 2), rx: rnd(-0.25, 0.25), rz: rnd(-0.25, 0.25) }), area, y, seed);
 const crumbs = (n, color, area, y, seed, r = 0.04) => scatter(n, (x, yy, z) =>
@@ -219,7 +292,7 @@ const DISHES = {
   ] },
   entrecote: { seed: 15, steps: [
     step("L’assiette", "drop", () => [plate()]),
-    step("L’entrecôte grillée", "drop", () => { const g = new Group(); g.add(mesh(slab([[-1.1, -0.5], [-0.3, -0.75], [0.8, -0.55], [1.15, 0.05], [0.7, 0.6], [-0.4, 0.65], [-1.15, 0.2]], 0.22), mat(C.steak), { edges: true, angle: 40 })); for (let i = 0; i < 4; i++) g.add(mesh(new BoxGeometry(0.06, 0.02, 1.2), mat(C.grill), { x: -0.6 + i * 0.4, y: 0.29, ry: 0.7 })); g.position.set(-0.45, 0.13, 0.2); return [g]; }),
+    step("L’entrecôte grillée", "drop", () => { const g = new Group(); g.add(mesh(slab([[-1.1, -0.45], [-0.3, -0.72], [0.8, -0.55], [1.15, 0.05], [0.7, 0.6], [-0.4, 0.62], [-1.15, 0.15]], 0.2, 0.09, true), mat(C.steak, { tex: "grill" }))); g.position.set(-0.45, 0.13, 0.2); return [g]; }),
     step("Les frites", "sprinkle", () => fries(16, { x0: 0.55, x1: 1.5, z0: -1.2, z1: 0.0 }, 0.13, 9)),
     step("La sauce verte", "drop", () => { const g = new Group(); g.add(mesh(lathe([[0, 0], [0.42, 0], [0.5, 0.4], [0.44, 0.4], [0.38, 0.08], [0, 0.08]], 32), PORC, { edges: true, angle: 20 })); g.add(mesh(new CylinderGeometry(0.42, 0.4, 0.26, 28), mat(C.green, { roughness: 0.3, flatShading: false }), { y: 0.21 })); g.position.set(1.2, 0.13, 0.8); return [g]; })
   ] },
@@ -241,7 +314,7 @@ const DISHES = {
   joue: { seed: 18, steam: 1.1, steps: [
     step("La cocotte", "drop", () => [cocotte()]),
     step("La purée de patate douce", "pour", () => [mesh(blob(0.72, 0.6, 0.05, 2), mat(C.puree), { x: -0.55, y: 0.36, z: 0.15 })]),
-    step("La joue de bœuf mijotée", "drop", () => [[0.45, -0.25], [0.6, 0.45]].map(([x, z], i) => mesh(blob(0.42, 0.62, 0.035, i + 3), mat(C.joue, { roughness: 0.4 }), { x, y: 0.48, z, ry: i, s: [1.25, 1, 0.95] }))),
+    step("La joue de bœuf mijotée", "drop", () => [[0.45, -0.25], [0.6, 0.45]].map(([x, z], i) => mesh(blob(0.42, 0.62, 0.035, i + 3), mat(C.joue, { roughness: 0.32 }), { x, y: 0.48, z, ry: i, s: [1.25, 1, 0.95] }))),
     step("La sauce au vin rouge", "pour", () => [mesh(new CylinderGeometry(1.36, 1.36, 0.12, 48), mat(C.wine, { roughness: 0.15, flatShading: false }), { y: 0.24 })])
   ] },
   requin: { seed: 19, steps: [
@@ -315,17 +388,20 @@ function init(canvas) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.type = VSMShadowMap;
   scene = new Scene();
   camera = new PerspectiveCamera(35, 1, 0.1, 100);
-  scene.add(new HemisphereLight(0xfff6e8, 0x1c2220, 1.25));
-  const key = new DirectionalLight(0xffe7c4, 2.4);
+  const pmrem = new PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.42;
+  scene.add(new HemisphereLight(0xfff6e8, 0x1c2220, 0.45));
+  const key = new DirectionalLight(0xffe7c4, 2.1);
   key.position.set(4, 9, 3); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(2048, 2048); key.shadow.blurSamples = 16;
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 25 });
-  key.shadow.bias = -0.0008; key.shadow.radius = 4; key.shadow.normalBias = 0.02;
+  key.shadow.bias = -0.0008; key.shadow.radius = 9; key.shadow.normalBias = 0.02;
   scene.add(key);
   const rim = new DirectionalLight(0xeaa4b8, 0.9); rim.position.set(-5, 4, -4); scene.add(rim);
   const ground = new Mesh(new PlaneGeometry(16, 16), new ShadowMaterial({ opacity: 0.35 }));
